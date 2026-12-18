@@ -38,5 +38,49 @@ class MieiTest {
         }
         return p;
     }
+    // perchè: il primo turno deve essere di Rosso.
+    @Test
+    void cominciaRosso() {
+        Forza4 p = new Forza4();
+        assertEquals(Disco.ROSSO, p.getTurno());
+    }
+    // perchè: il primo disco deve cadere nella riga 0.
+    @Test
+    void primoDiscoInBasso(){
+        Forza4 p = new Forza4();
+        assertEquals(0,p.gioca(2));
+        assertEquals(Disco.ROSSO, p.get(0, 2));
+    }
+    // perchè: dopo una mossa il turno deve cambiare.
+    @Test
+    void cambiaTurno(){
+        Forza4 p = new Forza4();
+        p.gioca(3);
+        assertEquals(Disco.GIALLO, p.getTurno());
+    }
+    // Perché: una colonna inesistente non è valida.
+    @Test
+    void colonnaNonEsistente(){
+        Forza4 p = new Forza4();
+        assertFalse(p.isValida(7));
+        assertThrows(IllegalArgumentException.class, () -> p.gioca(7));
+        assertEquals(Disco.ROSSO, p.getTurno());
+
+    }
+    // perchè: quattro dischi verticali devono far vincere.
+    @Test
+    void vittoriaVerticale(){
+        Forza4 p = new Forza4();
+        p.gioca(0); // R
+        p.gioca(1); // G
+        p.gioca(0); // R
+        p.gioca(1); // G
+        p.gioca(0); // R
+        p.gioca(1); // G
+        p.gioca(0); // R
+        assertEquals(Disco.ROSSO, p.getVincitore());
+        assertTrue(p.isFinita());
+    }
+
 
 }
